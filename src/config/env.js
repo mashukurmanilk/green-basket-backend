@@ -20,10 +20,10 @@ export const env = Object.freeze({
   nodeEnv,
   isProd: nodeEnv === 'production',
   port,
-  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/greenbasket',
-  jwtSecret: process.env.JWT_SECRET || 'greenbasket-dev-secret-change-me',
+  mongodbUri: process.env.MONGODB_URI,
+  jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  clientUrl: trimTrailingSlash(process.env.CLIENT_URL || 'http://localhost:5173'),
+  clientUrl: trimTrailingSlash(process.env.CLIENT_URL),
   extraClientUrls: (process.env.CLIENT_URLS || '')
     .split(',')
     .map((entry) => trimTrailingSlash(entry.trim()))

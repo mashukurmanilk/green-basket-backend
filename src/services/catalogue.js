@@ -29,7 +29,7 @@ function emptyResult(query) {
   return { items: [], page: query.page, limit: query.limit, total: 0, totalPages: 0, hasMore: false };
 }
 
-function shapeProduct(doc) {
+export function shapeProduct(doc) {
   return {
     id: doc._id.toString(),
     name: doc.name,

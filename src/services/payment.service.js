@@ -81,7 +81,7 @@ export async function finalizePayment({ valId, tranId, outcome }) {
     ? Math.abs(Number(validation.amount) - Number(payment.amount)) < 0.5
     : true;
 
-  if (outcome === 'success' && gatewayValid && amountMatches) {
+  if (gatewayValid && amountMatches) {
     payment.status = PAYMENT_STATUS.PAID;
     if (valId) payment.valId = valId;
     payment.gatewayResponse = { ...(payment.gatewayResponse || {}), validation };
@@ -102,13 +102,14 @@ export async function finalizePayment({ valId, tranId, outcome }) {
     return { state: 'paid', payment, order };
   }
 
-  if (outcome === 'success' && !validation) {
+  if (!validation && (outcome === 'success' || outcome === 'ipn')) {
     // Could not reach the validator right now: leave the order Pending/Unpaid.
-    // The IPN (or a later callback) finalises it idempotently.
+    // A later IPN (or retry) finalises it idempotently.
     return { state: 'unchanged', payment, order };
   }
 
-  // Failed or cancelled online payment: cancel the order and give stock back (BR-4).
+  // Validation says failed, or the browser hit /fail or /cancel: cancel the
+  // order and give the reserved stock back (BR-4).
   payment.gatewayResponse = { ...(payment.gatewayResponse || {}), validation, outcome };
   await payment.save();
 

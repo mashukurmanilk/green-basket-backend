@@ -36,6 +36,24 @@ Server repository of **GreenBasket**, a smart grocery marketplace and delivery p
 | Email | Nodemailer (SMTP) |
 | Images | ImgBB (server-side upload) |
 
+### npm Packages
+
+| Package | Role |
+| --- | --- |
+| `express` | HTTP server, routing and middleware |
+| `mongoose` | MongoDB ODM — schemas, indexes, aggregation pipelines |
+| `zod` | Validates every request body/query and produces `details[]` |
+| `bcryptjs` | Password hashing |
+| `jsonwebtoken` | Issues and verifies JWTs |
+| `firebase-admin` | Verifies Google ID tokens on `/api/auth/google` |
+| `@google/genai` | Google Gemini client for the AI grocery assistant |
+| `nodemailer` | Sends forgot-password emails over SMTP |
+| `helmet` | Security headers |
+| `cors` | Origin allow-list |
+| `express-rate-limit` | Brute-force protection on auth and AI routes |
+| `dotenv` | Loads `.env` secrets into `process.env` |
+| `mongodb-memory-server` _(dev)_ | Ephemeral MongoDB for `npm run smoke` |
+
 ## API Surface
 
 | Area | Endpoints |

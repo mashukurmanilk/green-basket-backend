@@ -1,4 +1,4 @@
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 
 const jsonHandler = (req, res, next, options) =>
   res.status(429).json({ success: false, message: options.message });

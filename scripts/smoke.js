@@ -38,6 +38,17 @@ process.env.CLIENT_URL = 'http://localhost:5173';
 process.env.SERVER_URL = 'http://localhost:8000';
 process.env.DELIVERY_CHARGE = '60';
 
+// Optional integrations must be absent: several assertions below require a
+// clear 503 ("not configured on this server"). Assign '' rather than delete —
+// dotenv (loaded when the app imports env.js) only fills keys that are
+// missing, so deleting would let a developer's local .env sneak back in and
+// turn these checks into live calls to the real services.
+process.env.GEMINI_API_KEY = '';
+process.env.IMGBB_API_KEY = '';
+process.env.SSLCOMMERZ_STORE_ID = '';
+process.env.SSLCOMMERZ_STORE_PASSWORD = '';
+process.env.SMTP_HOST = '';
+
 const { default: app } = await import('../src/app.js');
 const { connectDB, disconnectDB } = await import('../src/config/db.js');
 const { default: User } = await import('../src/models/User.js');

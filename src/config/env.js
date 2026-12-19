@@ -29,6 +29,11 @@ export const env = Object.freeze({
     .map((entry) => trimTrailingSlash(entry.trim()))
     .filter(Boolean),
   serverUrl: trimTrailingSlash(process.env.SERVER_URL || `http://localhost:${port}`),
+  // Comma-separated nameservers, honoured only when system DNS discovery fails.
+  dnsServers: (process.env.DNS_SERVERS || '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean),
   deliveryCharge: readNumber(process.env.DELIVERY_CHARGE, 60),
   lowStockThreshold: readNumber(process.env.LOW_STOCK_THRESHOLD, 5),
   sslcommerz: {

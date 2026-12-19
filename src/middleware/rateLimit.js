@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 
 const jsonHandler = (req, res, next, options) =>
   res.status(429).json({ success: false, message: options.message });
@@ -17,7 +17,7 @@ export const aiLimiter = rateLimit({
   windowMs: 5 * 60 * 1000,
   limit: 20,
   legacyHeaders: false,
-  keyGenerator: (req) => req.user?._id?.toString() || req.ip,
+  keyGenerator: (req) => req.user?._id?.toString() || ipKeyGenerator(req.ip),
   message: 'The assistant is receiving too many requests. Please slow down and try again shortly.',
   handler: jsonHandler,
 });

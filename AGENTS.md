@@ -5,7 +5,7 @@ GreenBasket backend: single-package Express 5 + MongoDB (Mongoose 9) API, ESM (`
 ## Commands
 
 ```bash
-npm run dev              # node --watch index.js (port 8000, override with PORT)
+npm run dev              # nodemon index.js (port 8000, override with PORT)
 npm start                # production start
 npm run seed             # idempotent demo data — needs a reachable MONGODB_URI
 npm run smoke            # the only test: full E2E against in-memory MongoDB
@@ -13,7 +13,7 @@ node scripts/schema-check.mjs   # Zod schema sanity checks (NOT an npm script)
 ```
 
 - Verification order: `node scripts/schema-check.mjs` → `npm run smoke`. There is no per-test or per-file filter; `smoke` is all-or-nothing and takes the whole journey (auth → RBAC → CRUD → cart → checkout → order flow → admin stats).
-- `smoke` is self-contained: it starts `MongoMemoryServer` and sets `MONGODB_URI`, `JWT_SECRET`, `NODE_ENV=test`, etc. **before** importing any app module, so it needs no `.env`. Do not reorder those assignments above the `await import('../src/app.js')` line — `src/config/env.js` freezes `process.env` at first import.
+- `smoke` is self-contained: it starts `MongoMemoryServer` and sets `MONGODB_URI`, `JWT_SECRET`, `NODE_ENV=test`, etc. **before** importing any app module, so it needs no `.env`. Do not reorder those assignments above the `await import('../src/app.js')` line — `src/config/env.js` freezes `process.env` at first import. Optional-integration keys are blanked with `''` (never `delete`) — `dotenv` only fills keys that are absent, so deleting would let a local `.env` repopulate them and turn the 503 assertions into live calls.
 - `scripts/schema-check.mjs` has a stale header saying it's "deleted after running"; it is committed and referenced by the README. Keep it.
 - `seed` creates demo logins (see README "Seeded credentials"), e.g. `admin@greenbasket.test` / `Admin1234`.
 
@@ -38,4 +38,5 @@ node scripts/schema-check.mjs   # Zod schema sanity checks (NOT an npm script)
 - Optional integrations (SSLCommerz, Gemini, ImgBB, SMTP, Firebase) are unset by default and must degrade to a clear `503` — never make them hard requirements.
 - `SERVER_URL` drives SSLCommerz callback URLs; `CLIENT_URL`/`CLIENT_URLS` form the CORS allow-list (`src/config/cors.js`). Redirects land on `{CLIENT_URL}/payment/{success|failed|cancelled}`.
 - Mongoose connection is cached on `globalThis` (`src/config/db.js`) for serverless warm starts; failed attempts reset the cache. Use `disconnectDB()` in teardown.
+- On Windows Node's resolver (c-ares) reads nameservers **only** from `GetAdaptersAddresses()` — `resolv.conf` is never consulted. When discovery yields nothing it silently falls back to `127.0.0.1`, so `mongodb+srv://` dies with `querySrv ECONNREFUSED`. `connectDB()` applies `DNS_SERVERS` (comma-separated, documented in `.env.example`) only when the discovered list is loopback-only; leave it unset on a healthy machine.
 - Never commit `.env`. Full API surface, feature list and deployment notes: `README.md`.

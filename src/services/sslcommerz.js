@@ -66,12 +66,13 @@ export async function createSession({ tranId, amount, customer, delivery, items,
   }
 
   const data = await response.json().catch(() => null);
-  if (!data || data.status !== 'SUCCESS' || !data.gwUrl) {
+  const gatewayUrl = data?.GatewayPageURL || data?.redirectGatewayURL || data?.gwUrl;
+  if (!data || data.status !== 'SUCCESS' || !gatewayUrl) {
     throw ApiError.badGateway(
-      `Payment gateway error: ${data?.status || data?.failedreason || 'no response'}`,
+      `Payment gateway error: ${data?.failedreason || data?.status || 'no response'}`,
     );
   }
-  return { gatewayUrl: data.gwUrl, sessionKey: data.sessionkey };
+  return { gatewayUrl, sessionKey: data.sessionkey };
 }
 
 /** Asks the gateway to confirm a transaction (PAY-2: never trust the redirect alone). */

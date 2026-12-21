@@ -34,6 +34,10 @@ function applyDnsServers() {
 }
 
 export function connectDB() {
+  if (!env.mongodbUri) {
+    return Promise.reject(new Error('MONGODB_URI environment variable is not set'));
+  }
+
   if (!connectionPromise) {
     applyDnsServers();
     mongoose.set('strictQuery', true);

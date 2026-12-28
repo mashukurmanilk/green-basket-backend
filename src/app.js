@@ -43,7 +43,10 @@ app.get('/', (req, res) => {
 app.get('/health', health);
 
 app.use('/api', routes);
-app.use('/api', notFound);
+// Global fallback: a wrong path (e.g. /auth/register instead of
+// /api/auth/register) must return the JSON envelope too, never Express's
+// default HTML 404 — otherwise clients see an unparseable body.
+app.use(notFound);
 app.use(errorHandler);
 
 export default app;

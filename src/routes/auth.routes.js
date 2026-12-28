@@ -15,6 +15,7 @@ const router = Router();
 
 router.post('/register', authLimiter, validateBody(registerSchema), auth.register);
 router.post('/login', authLimiter, validateBody(loginSchema), auth.login);
+router.get('/google/config', auth.googleConfig);
 router.post('/google', authLimiter, validateBody(googleSchema), auth.googleLogin);
 router.post('/forgot-password', authLimiter, validateBody(forgotSchema), auth.forgotPassword);
 router.post('/reset-password', authLimiter, validateBody(resetSchema), auth.resetPassword);

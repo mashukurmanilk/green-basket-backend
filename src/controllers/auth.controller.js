@@ -60,7 +60,7 @@ export const login = asyncHandler(async (req, res) => {
   });
 });
 
-/** AUTH-4: verify a Firebase/Google ID token and issue our own JWT. */
+/** AUTH-4: verify a Google ID token and issue our own JWT. */
 export const googleLogin = asyncHandler(async (req, res) => {
   const { idToken, role } = req.body;
   const profile = await verifyGoogleIdToken(idToken);
@@ -90,6 +90,15 @@ export const googleLogin = asyncHandler(async (req, res) => {
     token: signToken(user),
     user: user.toPublicJSON(),
   });
+});
+
+/**
+ * AUTH-4b: the public Google OAuth client ID so the browser can load
+ * Google Identity Services. No secrets cross this boundary — the client
+ * ID is public by design (it ships in every page that uses GIS).
+ */
+export const googleConfig = asyncHandler(async (req, res) => {
+  res.json({ success: true, clientId: env.google.clientId || null });
 });
 
 /** AUTH-5: emailed single-use reset token, hashed and short-lived. */

@@ -29,7 +29,7 @@ Server repository of **GreenBasket**, a smart grocery marketplace and delivery p
 | Runtime | Node.js (ESM) |
 | Web | Express 5 |
 | Database | MongoDB + Mongoose 9 |
-| Auth | bcryptjs + jsonwebtoken, firebase-admin (Google ID token verification) |
+| Auth | bcryptjs + jsonwebtoken, google-auth-library + firebase-admin (Google ID token verification) |
 | Validation | Zod 4 |
 | Payments | SSLCommerz gateway API |
 | AI | Google Gemini (`@google/genai`) |
@@ -45,7 +45,8 @@ Server repository of **GreenBasket**, a smart grocery marketplace and delivery p
 | `zod` | Validates every request body/query and produces `details[]` |
 | `bcryptjs` | Password hashing |
 | `jsonwebtoken` | Issues and verifies JWTs |
-| `firebase-admin` | Verifies Google ID tokens on `/api/auth/google` |
+| `google-auth-library` | Verifies Google ID tokens on `/api/auth/google` (signature + audience) |
+| `firebase-admin` | Fallback Google token verification when Firebase is configured |
 | `@google/genai` | Google Gemini client for the AI grocery assistant |
 | `nodemailer` | Sends forgot-password emails over SMTP |
 | `helmet` | Security headers |
@@ -59,7 +60,7 @@ Server repository of **GreenBasket**, a smart grocery marketplace and delivery p
 | Area | Endpoints |
 | --- | --- |
 | Ops | `GET /api/health`, `GET /health` |
-| Auth | `POST /api/auth/register`, `/login`, `/google`, `/forgot-password`, `/reset-password` · `GET /api/auth/me` |
+| Auth | `POST /api/auth/register`, `/login`, `/google`, `/forgot-password`, `/reset-password` · `GET /api/auth/google/config` · `GET /api/auth/me` |
 | Users | `PATCH /api/users/me` |
 | Catalogue | `GET /api/products` (`q`, `category`, `store`, `minPrice`, `maxPrice`, `inStock`, `onOffer`, `sort`, `page`, `limit`) · `GET /api/products/featured`, `/offers`, `/:id` · `GET /api/categories` · `GET /api/stores` |
 | Manager | `GET/PATCH /api/manager/store` · `GET/POST /api/manager/products` · `PATCH/DELETE /api/manager/products/:id` · `GET /api/manager/stats` · `GET /api/manager/orders` · `PATCH /api/manager/orders/:id/status` |

@@ -48,6 +48,10 @@ process.env.IMGBB_API_KEY = '';
 process.env.SSLCOMMERZ_STORE_ID = '';
 process.env.SSLCOMMERZ_STORE_PASSWORD = '';
 process.env.SMTP_HOST = '';
+process.env.GOOGLE_CLIENT_ID = '';
+process.env.GOOGLE_CLIENT_SECRET = '';
+process.env.FIREBASE_SERVICE_ACCOUNT_JSON = '';
+process.env.GOOGLE_APPLICATION_CREDENTIALS = '';
 
 const { default: app } = await import('../src/app.js');
 const { connectDB, disconnectDB } = await import('../src/config/db.js');
@@ -120,6 +124,19 @@ try {
   // -------------------------------------------------------------------------
   section('Auth (AUTH-1..8)');
   {
+    const gConfig = await call('GET', '/api/auth/google/config');
+    assert(
+      'google config -> 200 with null clientId (not configured)',
+      gConfig.status === 200 && gConfig.data?.clientId === null,
+      JSON.stringify(gConfig.data),
+    );
+
+    const gLogin = await call('POST', '/api/auth/google', {
+      body: { idToken: 'x'.repeat(40), role: 'user' },
+      expect: 503,
+    });
+    assert('google sign-in without config -> 503 friendly message', gLogin.status === 503, gLogin.data?.message);
+
     const weak = await call('POST', '/api/auth/register', {
       body: { name: 'Weak User', email: 'weak@smoke.test', password: 'secret', role: 'user' },
       expect: 400,

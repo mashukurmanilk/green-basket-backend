@@ -54,6 +54,11 @@ export const env = Object.freeze({
     pass: process.env.SMTP_PASS || '',
     from: process.env.MAIL_FROM || 'GreenBasket <no-reply@greenbasket.local>',
   },
+  // Google OAuth web client (Google Identity Services → ID token verification).
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID || '',
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+  },
   firebase: {
     serviceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '',
     projectId: process.env.FIREBASE_PROJECT_ID || '',
